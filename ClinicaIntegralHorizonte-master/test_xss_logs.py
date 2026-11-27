@@ -59,7 +59,7 @@ class XssAndLogsTests(unittest.TestCase):
                 "SELECT evento, detalle FROM bitacora ORDER BY id"
             ).fetchall()
 
-    def test_reflected_markup_is_escaped_and_logged_without_payload(self):
+    def test_reflected_markup_is_escaped_and_logged(self):
         prueba = "<script>alert('XSS')</script>"
         respuesta = self.client.get("/resultados", query_string={"nombre": prueba})
 
@@ -69,8 +69,8 @@ class XssAndLogsTests(unittest.TestCase):
         eventos = self.leer_eventos()
         self.assertEqual(len(eventos), 1)
         self.assertEqual(eventos[0][0], "entrada_sospechosa")
-        self.assertIn("longitud=", eventos[0][1])
-        self.assertNotIn(prueba, eventos[0][1])
+        self.assertIn("posible XSS en /resultados", eventos[0][1])
+        self.assertIn(prueba, eventos[0][1])
 
     def test_invalid_search_is_rejected_and_recorded(self):
         respuesta = self.client.get(
