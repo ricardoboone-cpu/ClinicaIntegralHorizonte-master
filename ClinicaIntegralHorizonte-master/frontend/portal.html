@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal del personal | Clínica Integral Horizonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+<div class="page-title"><h1>Portal del personal</h1><p>Acceso para recepción y médicos. Demostración con datos ficticios.</p></div>
+<section>
+  <div class="card login" id="loginBox"><h3>Iniciar sesión</h3>
+    <form id="loginForm" autocomplete="off"><label for="u">Correo</label><input id="u" type="email" required autocomplete="username">
+    <label for="p" style="margin-top:10px">Contraseña</label><input id="p" type="password" required autocomplete="current-password">
+    <button class="btn" type="submit" style="margin-top:14px">Entrar</button></form>
+    <div id="loginMsg" class="msg err hidden" role="alert"></div>
+    </div>
+  <div class="card hidden" id="panel"><div class="row"><h3 id="quien" style="margin:0"></h3><button class="btn ghost" id="logout" style="margin:0">Cerrar sesión</button></div>
+    <p id="info" style="color:var(--muted)"></p>
+    <table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
+    <div id="expBox" class="hidden">
+      <h3>Notas clínicas</h3>
+      <table><thead><tr id="theadExp"></tr></thead><tbody id="tbodyExp"></tbody></table>
+    </div>
+    <div id="buscBox" class="hidden">
+      <h3>Buscar pacientes (laboratorio Parte A)</h3>
+      <input id="buscInput" placeholder="Nombre del paciente...">
+      <button class="btn" id="buscBtn">Buscar</button>
+      <div id="buscResultados"></div>
+    </div>
+    <div id="admBox" class="hidden">
+      <h3>Usuarios del sistema</h3>
+      <table><thead><tr id="theadAdm"></tr></thead><tbody id="tbodyAdm"></tbody></table>
+    </div>
+    <div id="bitBox" class="hidden">
+      <h3>Bitácora de seguridad (últimos 100 eventos)</h3>
+      <table><thead><tr id="theadBit"></tr></thead><tbody id="tbodyBit"></tbody></table>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/layout.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

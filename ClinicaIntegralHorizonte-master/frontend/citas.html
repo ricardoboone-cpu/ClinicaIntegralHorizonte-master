@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citas | Clínica Integral Horizonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+<div class="page-title"><h1>Agenda tu cita</h1><p>Envía tu solicitud y recepción la confirmará por teléfono.</p></div>
+<section class="two">
+  <div class="card"><form class="form" id="citaForm">
+    <div class="full"><label for="cn">Nombre completo</label><input id="cn" required maxlength="100" autocomplete="name"></div>
+    <div><label for="ct">Teléfono</label><input id="ct" type="tel" required maxlength="20" autocomplete="tel"></div>
+    <div><label for="ce">Correo</label><input id="ce" type="email" required maxlength="100" autocomplete="email"></div>
+    <div><label for="cs">Servicio</label><select id="cs"><option>Medicina general</option><option>Pediatría</option><option>Laboratorio</option></select></div>
+    <div><label for="cf">Fecha</label><input id="cf" type="date" required></div>
+    <div><label for="ch">Hora</label><select id="ch"><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></div>
+    <div class="full"><button class="btn" type="submit">Solicitar cita</button></div>
+  </form><div id="msg" class="msg hidden" role="status"></div></div>
+  <div class="card"><h3>¿Cómo funciona?</h3>
+    <p>1. Completa el formulario con tus datos y el horario que prefieras.</p>
+    <p>2. Tu solicitud queda registrada como pendiente.</p>
+    <p>3. Recepción te contactará por teléfono para confirmarla.</p>
+    <p style="font-size:.85rem;color:var(--muted)">Tus datos se usan únicamente para gestionar tu cita y se tratan como información personal protegida. Organización y datos ficticios para un proyecto académico.</p>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/layout.js"></script>
+<script src="js/citas.js"></script>
+</body>
+</html>

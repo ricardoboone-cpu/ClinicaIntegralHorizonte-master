@@ -1,0 +1,10 @@
+Eventos de prueba local de la Parte 2
+Origen: pruebas automatizadas test_xss_logs.py
+IP: 127.0.0.1 (loopback); cuenta ficticia: prueba@clinica.test
+
+2026-11-26 09:37:12,489 INFO evento=entrada_invalida usuario=prueba@clinica.test ip=127.0.0.1 detalle=busqueda demasiado larga
+2026-11-26 09:37:12,510 INFO evento=entrada_sospechosa usuario=prueba@clinica.test ip=127.0.0.1 detalle=GET /resultados: caracteres de marcado, longitud=29
+
+entrada_invalida: la busqueda supera el limite permitido y se rechazo con HTTP 400.
+entrada_sospechosa: /resultados recibio caracteres de marcado; se registra la longitud
+sin almacenar el contenido enviado. La respuesta se verifico escapada y sin ejecucion.
